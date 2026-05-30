@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package user;
+
+option java_package = "com.digitalsociety.grpc.user";
+option java_outer_classname = "UserContextProto";
+option java_multiple_files = true;
+
+// ---------------------------------------------------------
+// Request: Auth service sends userId after password check
+// ---------------------------------------------------------
+message UserContextRequest {
+  int64 user_id = 1;
+}
+
+// ---------------------------------------------------------
+// Response: User service returns society context
+// ---------------------------------------------------------
+message UserContextResponse {
+  int64  society_id   = 1;
+  string society_name = 2;   // optional — useful for JWT or logging
+  string role         = 3;   // echoed back for convenience
+  bool   found        = 4;   // false if user has no society mapping yet
+}
+
+// ---------------------------------------------------------
+// Service definition
+// (Scalable: add more RPCs here for future cross-service needs)
+// ---------------------------------------------------------
+service UserContextService {
+  rpc GetUserContext (UserContextRequest) returns (UserContextResponse);
+}
