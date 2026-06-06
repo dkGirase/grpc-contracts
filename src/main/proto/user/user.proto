@@ -1,46 +1,40 @@
 syntax = "proto3";
 
-option java_multiple_files = true;
-option java_package = "com.digitalsociety.grpc.user";
-option java_outer_classname = "UserProto";
-
 package user;
 
-service UserService {
-  rpc GetUserById      (UserRequest)  returns (UserResponse);
-  rpc GetOwnerByFlat   (FlatRequest)  returns (ResidentResponse);
-  rpc GetTenantByFlat  (FlatRequest)  returns (ResidentResponse);
-  rpc GetGuardById     (GuardRequest) returns (GuardResponse);
+option java_package = "com.digitalsociety.grpc.user";
+option java_outer_classname = "UserProto";
+option java_multiple_files = true;
+
+service UserVisitorService {
+  rpc GetOwnerByFlat  (UserFlatRequest)  returns (ResidentResponse);
+  rpc GetTenantByFlat (UserFlatRequest)  returns (ResidentResponse);
+  rpc GetGuardById    (UserGuardRequest) returns (GuardResponse);
 }
 
-message UserRequest {
-  int64 user_id = 1;
-}
+// ─── Requests ────────────────────────────────────────────
 
-message FlatRequest {
+message UserFlatRequest {
   int64 flat_id = 1;
 }
 
-message GuardRequest {
+message UserGuardRequest {
   int64 guard_id = 1;
 }
 
-message UserResponse {
-  int64  id       = 1;
-  string role     = 2;
-  int64  flat_id  = 3;
-  bool   exists   = 4;
-}
+// ─── Responses ───────────────────────────────────────────
 
 message ResidentResponse {
-  int64  user_id  = 1;
-  int64  flat_id  = 2;
-  string role     = 3;
-  bool   exists   = 4;
+  int64  user_id   = 1;
+  int64  flat_id   = 2;
+  int64  society_id = 3;
+  string role      = 4;   // "OWNER" or "TENANT"
+  bool   exists    = 5;
 }
 
 message GuardResponse {
   int64  guard_id   = 1;
-  int64  society_id = 2;
-  bool   exists     = 3;
+  int64  user_id    = 2;
+  int64  society_id = 3;
+  bool   exists     = 4;
 }
